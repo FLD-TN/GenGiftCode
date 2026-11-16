@@ -1,0 +1,45 @@
+# GenGiftCode - config.yml
+# Dòng nào xoá đi thì dùng giá trị mặc định của jar.
+
+# Múi giờ của giờ mở / hạn dùng trong codes.yml
+timezone: 'Asia/Ho_Chi_Minh'
+# Cách hiện ngày giờ trong menu / tin nhắn
+date-format: 'dd/MM/yyyy HH:mm'
+
+# Mã mới tạo (lệnh hoặc nút Tạo mã) dùng các giá trị này
+defaults:
+  enabled: true
+  # tổng lượt, -1 = không giới hạn
+  max-uses: 100
+  # lượt mỗi người, -1 = không giới hạn
+  player-max-uses: 1
+  # lượt mỗi IP, 0 = tắt
+  ip-max-uses: 1
+  # phút chơi cần có (thống kê của game, giống %statistic_time_played% / Essentials /playtime), 0 = tắt
+  required-playtime: 0
+  # hiện trong /giftcode list và menu Giftcode
+  listed: true
+
+# Tạo hàng loạt: số mã mặc định khi không ghi số, số mã tối đa 1 lần
+batch-default: 10
+batch-max: 500
+
+# Gõ vào chat cho menu
+input:
+  cancel-word: 'huy'
+  timeout-seconds: 60
+
+# Tab Giftcode trong menu tổng GenPvP (chỉ khi server có GenCore). group = nhóm của menu tổng,
+# đổi vị trí / nhóm bằng menu.yml của GenCore như các tab khác (id tab: giftcode)
+gencore-tab:
+  enabled: true
+  group: 'progression'
+
+# Âm thanh: 'tên:âm lượng:cao độ' (tên theo kiểu entity.player.levelup), '' = tắt
+sounds:
+  click: 'ui.button.click:0.6:1'
+  redeem: 'entity.player.levelup:1:1.2'
+  error: 'entity.villager.no:0.8:1'
+  success: 'entity.experience_orb.pickup:0.8:1.2'
+  milestone-reveal: 'ui.toast.challenge_complete:1:1'
+  milestone-again: 'block.note_block.pling:1:1.5'

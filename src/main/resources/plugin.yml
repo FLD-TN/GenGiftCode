@@ -1,0 +1,30 @@
+name: GenGiftCode
+version: '${version}'
+main: com.dex.gengiftcode.GenGiftCodePlugin
+api-version: '1.20'
+author: Dex
+description: Giftcode cho GenPvP - menu quản lý, danh sách mã, mốc online trên bossbar
+softdepend: [GenCore, PlaceholderAPI]
+
+commands:
+  giftcode:
+    description: Nhập giftcode / mở menu Giftcode
+    usage: /giftcode [mã|list]
+    aliases: [code]
+    permission: gengiftcode.use
+  gcadmin:
+    description: Quản lý giftcode
+    usage: /gcadmin help
+    aliases: [gca]
+    permission: gengiftcode.admin
+
+permissions:
+  gengiftcode.use:
+    description: Nhập giftcode, xem danh sách mã
+    default: true
+  gengiftcode.admin:
+    description: /gcadmin (tạo, sửa, xoá mã, mốc online)
+    default: op
+  gengiftcode.milestone.ignore:
+    description: Không được tính vào số người online của mốc (staff, bot)
+    default: false

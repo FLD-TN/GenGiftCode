@@ -1,0 +1,38 @@
+# GenGiftCode - milestones.yml: mốc online
+# Chỉ 1 bossbar, các mốc chạy lần lượt theo thứ tự trong list. Mốc sau chỉ hiện khi mã của mốc trước hết lượt hoặc
+# hết hạn (dù lúc đó đã đủ người cho mốc sau).
+# Chưa đủ người lần nào: mã hiện ******** và chưa nhập được.
+# Đủ người: mã hiện ra trên bossbar, thông báo cho mọi người.
+# Tụt xuống dưới mốc: mã ẩn lại thành ******** nhưng ai biết mã vẫn nhập được.
+# Bossbar tắt khi hết mốc hoặc tắt tính năng. Sửa bằng menu /gca milestone (tự ghi file) hoặc sửa tay + /gca reload.
+
+enabled: false
+
+count:
+  # bỏ người đang vanish (Essentials, SuperVanish, PremiumVanish)
+  exclude-vanished: true
+  # bỏ người có quyền gengiftcode.milestone.ignore (staff, bot)
+  exclude-permission: true
+
+# cập nhật bossbar mỗi bao nhiêu tick (20 = 1 giây)
+update-ticks: 20
+# kiểu thanh: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+bossbar-style: SOLID
+# giây chờ giữa 2 lần thông báo "mã hiện lại" (khi số người lên xuống quanh mốc)
+again-cooldown: 60
+# màu mặc định của mốc mới: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+default-color: YELLOW
+default-revealed-color: GREEN
+
+# Ví dụ:
+# list:
+#   moc50:
+#     players: 50          # số người online cần có
+#     code: MocOnline50     # tên mã đã tạo sẵn (đúng chữ hoa / thường)
+#     color: YELLOW         # màu thanh khi mã đang ẩn
+#     revealed-color: GREEN # màu thanh khi mã đang hiện
+#     expire-after-reveal: 0  # mã hết hạn sau bao nhiêu phút kể từ lần đầu hiện, 0 = theo hạn của mã
+#   moc70:
+#     players: 70
+#     code: MocOnline70
+list: {}

@@ -1,0 +1,810 @@
+# GenGiftCode - gui.yml: mọi menu.
+# layout: mỗi dòng 1 hàng, mỗi chữ 1 ô (9 chữ / hàng, số dòng = số hàng của menu). Cùng 1 chữ ở nhiều ô = danh sách
+# đọc từ trái sang phải, trên xuống dưới. '.' = để trống, '#' = ô kính (filler). Chữ của từng menu ghi ngay trên layout.
+# Dòng nào xoá đi thì dùng giá trị mặc định của jar.
+
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: ' '
+
+# Trạng thái của mã (icon trong menu quản lý)
+status:
+  ACTIVE:
+    material: LIME_SHULKER_BOX
+    name: '&#7CFC9AĐang chạy'
+  MILESTONE:
+    material: PURPLE_SHULKER_BOX
+    name: '&#C9A0FFMốc online'
+  NOT_STARTED:
+    material: LIGHT_BLUE_SHULKER_BOX
+    name: '&#7FDBFFChưa mở'
+  DISABLED:
+    material: GRAY_SHULKER_BOX
+    name: '&#A8B0BDĐã tắt'
+  EXPIRED:
+    material: RED_SHULKER_BOX
+    name: '&#FF8A8AHết hạn'
+  EXHAUSTED:
+    material: ORANGE_SHULKER_BOX
+    name: '&#FFB86BHết lượt'
+
+# ================================================================ người chơi
+# Nội dung dùng chung cho menu /giftcode và tab Giftcode trong menu tổng GenPvP
+player:
+  guide:
+    material: BOOK
+    name: '&#FFD166Hướng dẫn Giftcode'
+    lore:
+      - '&#BFC7D5Giftcode là mã quà tặng'
+      - '&#BFC7D5của server'
+      - ''
+      - '&#FFD166Cách nhập:'
+      - '&7• Gõ &f/giftcode <mã>'
+      - '&7• Hoặc bấm nút &fNhập mã'
+      - '&7• Gõ đúng chữ hoa / thường'
+      - ''
+      - '&#FFD166Lấy mã ở đâu:'
+      - '&7• Discord và Fanpage server'
+      - '&7• Mốc online trên bossbar'
+      - ''
+      - '&#FFD166Lưu ý:'
+      - '&7• Túi đầy thì quà rơi dưới chân'
+      - '&7• Có mã cần đủ thời gian chơi'
+  milestone-none:
+    material: CLOCK
+    name: '&#C9A0FFMốc online'
+    lore:
+      - '&#BFC7D5Hiện không có mốc online'
+      - '&#BFC7D5nào đang chạy'
+  milestone-waiting:
+    material: CLOCK
+    name: '&#C9A0FFMốc online &8[&f%online%&7/&f%target%&8]'
+    lore:
+      - '&#BFC7D5Đủ người online thì mã'
+      - '&#BFC7D5sẽ hiện trên bossbar'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Đang online: &f%online%'
+      - '&7• Cần: &f%target% &7người'
+      - '&7• Còn thiếu: &e%need% &7người'
+      - '&7• Mã: &f%code%'
+      - '&7• Lượt còn: &f%left%'
+  milestone-shown:
+    material: NETHER_STAR
+    glow: true
+    name: '&#7CFC9AMốc online &8[&f%online%&7/&f%target%&8]'
+    lore:
+      - '&#BFC7D5Đã đủ người, mã đang hiện'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Mã: &#FFD166%code%'
+      - '&7• Lượt còn: &f%left%'
+      - ''
+      - '&8[&#7FDBFFGõ /giftcode %code% để nhập&8]'
+  code:
+    material: NAME_TAG
+    name: '&#7FDBFF%code%'
+    lore:
+      - '&#BFC7D5Giftcode đang mở'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Lượt còn: &f%left%'
+      - '&7• Hết hạn sau: &f%expiry%'
+      - '%conditions%'
+      - ''
+      - '&8[&#7FDBFFGõ /giftcode %code% để nhập&8]'
+  code-milestone:
+    material: CLOCK
+    name: '&#C9A0FF%code% &8[&7mốc %target% người&8]'
+    lore:
+      - '&#BFC7D5Mã của mốc online'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Đang online: &f%online%&7/&f%target%'
+      - '&7• Lượt còn: &f%left%'
+      - '&7• Hết hạn sau: &f%expiry%'
+      - '%conditions%'
+  code-redeemed:
+    material: PAPER
+    name: '&f%code% &8[&#7CFC9AĐã nhập&8]'
+    lore:
+      - '&#BFC7D5Bạn đã nhập mã này'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Lượt còn: &f%left%'
+      - '&7• Hết hạn sau: &f%expiry%'
+  # các dòng thay cho %conditions% (không có điều kiện thì không có dòng)
+  condition-playtime: '&7• Cần chơi: &#FF8A8A%need% &8(&7bạn: &f%have%&8)'
+  condition-playtime-ok: '&7• Cần chơi: &#7CFC9A%need% &8(&7bạn: &f%have%&8)'
+  condition-uses: '&7• Lượt của bạn: &f%used%&7/&f%max%'
+  input:
+    material: WRITABLE_BOOK
+    name: '&#7CFC9ANhập mã'
+    lore:
+      - '&#BFC7D5Gõ mã giftcode vào chat'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nhập mã&8]'
+  empty:
+    material: BARRIER
+    name: '&#A8B0BDChưa có mã nào đang mở'
+    lore:
+      - '&#BFC7D5Theo dõi Discord và Fanpage'
+      - '&#BFC7D5để nhận mã mới'
+  info:
+    material: PLAYER_HEAD
+    name: '&#FFB86B%player%'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Thời gian chơi: &f%playtime%'
+      - '&7• Số mã đã nhập: &f%redeemed%'
+
+# /giftcode khi server không có GenCore. H hướng dẫn, M mốc online, I thông tin của bạn, E nút Nhập mã,
+# C các mã đang mở, < > trang
+player-menu:
+  title: 'Giftcode'
+  layout:
+    - '#########'
+    - '#H#M#I#E#'
+    - '#########'
+    - '.CCCCCCC.'
+    - '.CCCCCCC.'
+    - '<#######>'
+  previous:
+    material: ARROW
+    name: '&#7FDBFFTrang trước &8[&f%page%&7/&f%pages%&8]'
+  next:
+    material: ARROW
+    name: '&#7FDBFFTrang sau &8[&f%page%&7/&f%pages%&8]'
+
+# Tab Giftcode trong menu tổng GenPvP: vùng nội dung 7 chữ x 5 dòng, cùng chữ như player-menu
+gencore-tab:
+  title: 'Giftcode'
+  icon:
+    material: NAME_TAG
+    name: '&#FFD166Giftcode'
+    lore:
+      - '&#BFC7D5Nhập mã nhận quà, xem các'
+      - '&#BFC7D5mã đang mở và mốc online'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  layout:
+    - '.H.M.I.'
+    - '.......'
+    - 'CCCCCCC'
+    - 'CCCCCCC'
+    - '...E...'
+
+# ================================================================ quản lý (/gca)
+# C các mã, N tạo mã, B tạo hàng loạt, F lọc, M mốc online, R đọc lại file, X đóng, < > trang
+admin-list:
+  title: 'Giftcode &8(%count%)'
+  layout:
+    - '#########'
+    - '#CCCCCCC#'
+    - '#CCCCCCC#'
+    - '#CCCCCCC#'
+    - '#CCCCCCC#'
+    - '<#NBFMRX>'
+  code:
+    name: '&f%code% &8[%status%&8]'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Đã dùng: &f%used%&7/&f%max%'
+      - '&7• Hết hạn: &f%expiry_left%'
+      - '&7• Mỗi người: &f%player_max% &8- &7Mỗi IP: &f%ip_max%'
+      - '&7• Thời gian chơi: &f%playtime%'
+      - '&7• Quyền: &f%permission%'
+      - '&7• Mốc online: &f%milestone%'
+      - ''
+      - '&#FFD166Phần thưởng:'
+      - '&7• Vật phẩm: &f%items% &8- &7Lệnh: &f%commands%'
+      - '&7• Tin nhắn: &f%messages%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để sửa&8]'
+      - '&8[&#7FDBFFChuột phải để bật / tắt&8]'
+      - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+  empty:
+    material: BARRIER
+    name: '&#A8B0BDChưa có mã nào'
+    lore:
+      - '&#BFC7D5Bấm Tạo mã để bắt đầu'
+  new:
+    material: EMERALD
+    name: '&#7CFC9ATạo mã'
+    lore:
+      - '&#BFC7D5Tạo 1 mã mới rồi mở'
+      - '&#BFC7D5menu sửa mã'
+      - ''
+      - '&8[&#7CFC9AChuột trái để tạo&8]'
+  batch:
+    material: CHEST
+    name: '&#FFB86BTạo hàng loạt'
+    lore:
+      - '&#BFC7D5Gốc + 8 ký tự ngẫu nhiên'
+      - '&#BFC7D5Ví dụ: TETa8Kp2mQz'
+      - ''
+      - '&#FFD166Cách gõ:'
+      - '&7• &f<gốc> <số> [mã mẫu]'
+      - '&7• Có mã mẫu: chép quà và'
+      - '&7  điều kiện của mã đó'
+      - ''
+      - '&8[&#7CFC9AChuột trái để tạo&8]'
+  filter:
+    material: HOPPER
+    name: '&#7FDBFFLọc &8[&f%filter%&8]'
+    lore:
+      - '&#BFC7D5Chọn mã muốn xem'
+      - ''
+      - '&8[&#7CFC9AChuột trái để đổi&8]'
+  filters:
+    ALL: 'Tất cả'
+    RUNNING: 'Đang chạy / chưa mở'
+    ENDED: 'Đã tắt / hết hạn / hết lượt'
+  milestones:
+    material: CLOCK
+    name: '&#C9A0FFMốc online &8[&f%state%&8]'
+    lore:
+      - '&#BFC7D5Mã hiện trên bossbar khi'
+      - '&#BFC7D5đủ người online'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Số mốc: &f%count%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  reload:
+    material: COMPARATOR
+    name: '&#FFD166Đọc lại file'
+    lore:
+      - '&#BFC7D5Đọc lại config, codes,'
+      - '&#BFC7D5milestones, messages, gui'
+      - ''
+      - '&8[&#7CFC9AChuột trái để đọc lại&8]'
+  close:
+    material: BARRIER
+    name: '&#FF8A8AĐóng'
+  previous:
+    material: ARROW
+    name: '&#7FDBFFTrang trước &8[&f%page%&7/&f%pages%&8]'
+  next:
+    material: ARROW
+    name: '&#7FDBFFTrang sau &8[&f%page%&7/&f%pages%&8]'
+
+# N thông tin mã
+# Cài đặt: E bật / tắt, U tổng lượt, P lượt mỗi người, I lượt mỗi IP, T thời gian chơi, Q quyền, S giờ mở,
+#   X hạn dùng, L hiện trong danh sách
+# Phần thưởng: V vật phẩm, K lệnh console, G tin nhắn
+# Công cụ: A phát cho người chơi, D nhân bản, R đổi tên, W tạo hàng loạt từ mã này, H người đã nhập,
+#   Z đặt lại lượt, Y xoá mã, B quay lại
+admin-edit:
+  title: 'Sửa mã %code%'
+  layout:
+    - '####N####'
+    - 'EUPITQSXL'
+    - '#########'
+    - '##V#K#G##'
+    - '#########'
+    - 'B#ADRWHZY'
+  header:
+    name: '&f%code% &8[%status%&8]'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Đã dùng: &f%used%&7/&f%max%'
+      - '&7• Mở: &f%start%'
+      - '&7• Hết hạn: &f%expiry%'
+      - '&7• Mốc online: &f%milestone%'
+  enabled-on:
+    material: LIME_DYE
+    name: '&#7CFC9AĐang bật'
+    lore:
+      - '&#BFC7D5Tắt thì không ai nhập được'
+      - ''
+      - '&8[&#FF8A8AChuột trái để tắt&8]'
+  enabled-off:
+    material: GRAY_DYE
+    name: '&#A8B0BDĐang tắt'
+    lore:
+      - '&#BFC7D5Người chơi chưa nhập được'
+      - ''
+      - '&8[&#7CFC9AChuột trái để bật&8]'
+  max-uses:
+    material: HOPPER
+    name: '&#7FDBFFTổng lượt &8[&f%max%&8]'
+    lore:
+      - '&#BFC7D5Số lần cả server nhập'
+      - '&#BFC7D5được mã này'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Đã dùng: &f%used%'
+      - '&7• -1 = không giới hạn'
+      - ''
+      - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
+      - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
+      - '&8[&#7FDBFFPhím Q để gõ số&8]'
+  player-max-uses:
+    material: PLAYER_HEAD
+    name: '&#FFB86BLượt mỗi người &8[&f%player_max%&8]'
+    lore:
+      - '&#BFC7D5Mỗi người nhập được'
+      - '&#BFC7D5bao nhiêu lần'
+      - ''
+      - '&#FFD166Lưu ý:'
+      - '&7• -1 = không giới hạn'
+      - ''
+      - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
+      - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
+      - '&8[&#7FDBFFPhím Q để gõ số&8]'
+  ip-max-uses:
+    material: OBSERVER
+    name: '&#FF9FD5Lượt mỗi IP &8[&f%ip_max%&8]'
+    lore:
+      - '&#BFC7D5Nhiều acc cùng 1 IP nhập'
+      - '&#BFC7D5được tổng bao nhiêu lần'
+      - ''
+      - '&#FFD166Lưu ý:'
+      - '&7• 0 = tắt'
+      - '&7• Tính IP của từng lần nhập'
+      - ''
+      - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
+      - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
+      - '&8[&#7FDBFFPhím Q để gõ số&8]'
+  playtime:
+    material: CLOCK
+    name: '&#FFD166Thời gian chơi &8[&f%playtime%&8]'
+    lore:
+      - '&#BFC7D5Phải chơi đủ bao lâu'
+      - '&#BFC7D5mới nhập được (tính phút)'
+      - ''
+      - '&#FFD166Lưu ý:'
+      - '&7• Cùng số với /playtime'
+      - '&7• 0 = tắt'
+      - ''
+      - '&8[&#7CFC9AChuột trái để +10, shift +60&8]'
+      - '&8[&#FF8A8AChuột phải để -10, shift -60&8]'
+      - '&8[&#7FDBFFPhím Q để gõ số phút&8]'
+  permission:
+    material: TRIPWIRE_HOOK
+    name: '&#B8F2E6Quyền &8[&f%permission%&8]'
+    lore:
+      - '&#BFC7D5Chỉ người có quyền này'
+      - '&#BFC7D5mới nhập và thấy mã'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gõ quyền&8]'
+  start:
+    material: CLOCK
+    name: '&#7FDBFFGiờ mở &8[&f%start%&8]'
+    lore:
+      - '&#BFC7D5Trước giờ này chưa nhập được'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gõ giờ&8]'
+      - '&8[&#FF8A8AShift + chuột phải để mở ngay&8]'
+  expiry:
+    material: RECOVERY_COMPASS
+    name: '&#FF8A8AHạn dùng &8[&f%expiry%&8]'
+    lore:
+      - '&#BFC7D5Sau giờ này mã hết hạn'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Còn: &f%expiry_left%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gõ hạn&8]'
+      - '&8[&#FF8A8AShift + chuột phải để bỏ hạn&8]'
+  listed-on:
+    material: ENDER_EYE
+    name: '&#7CFC9AHiện trong danh sách'
+    lore:
+      - '&#BFC7D5Người chơi thấy mã trong'
+      - '&#BFC7D5/giftcode list và menu'
+      - ''
+      - '&8[&#FF8A8AChuột trái để ẩn&8]'
+  listed-off:
+    material: ENDER_PEARL
+    name: '&#A8B0BDẨn khỏi danh sách'
+    lore:
+      - '&#BFC7D5Mã bí mật: ai biết mã'
+      - '&#BFC7D5thì vẫn nhập được'
+      - ''
+      - '&8[&#7CFC9AChuột trái để hiện&8]'
+  items:
+    material: CHEST
+    name: '&#FFB86BVật phẩm &8[&f%items%&8]'
+    lore:
+      - '&#BFC7D5Người nhập mã nhận đúng'
+      - '&#BFC7D5những món trong này'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  commands:
+    material: COMMAND_BLOCK
+    name: '&#C9A0FFLệnh console &8[&f%commands%&8]'
+    lore:
+      - '&#BFC7D5Lệnh chạy bằng console'
+      - '&#BFC7D5khi có người nhập mã'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  messages:
+    material: OAK_SIGN
+    name: '&#B8F2E6Tin nhắn &8[&f%messages%&8]'
+    lore:
+      - '&#BFC7D5Tin nhắn gửi người nhập'
+      - '&#BFC7D5mã (trống = tin mặc định)'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  assign:
+    material: PLAYER_HEAD
+    name: '&#FFB86BPhát cho người chơi'
+    lore:
+      - '&#BFC7D5Phát quà thẳng, bỏ qua mọi'
+      - '&#BFC7D5điều kiện, không tính lượt'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gõ tên&8]'
+  duplicate:
+    material: PAPER
+    name: '&#7FDBFFNhân bản mã'
+    lore:
+      - '&#BFC7D5Mã mới cùng quà và điều'
+      - '&#BFC7D5kiện, lượt dùng từ 0'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gõ tên mới&8]'
+  rename:
+    material: NAME_TAG
+    name: '&#FFD166Đổi tên mã'
+    lore:
+      - '&#BFC7D5Giữ lượt đã dùng và mốc'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gõ tên mới&8]'
+  batch:
+    material: ENDER_CHEST
+    name: '&#FFB86BTạo hàng loạt từ mã này'
+    lore:
+      - '&#BFC7D5Các mã mới chép quà và'
+      - '&#BFC7D5điều kiện của mã này'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gõ gốc + số&8]'
+  history:
+    material: WRITABLE_BOOK
+    name: '&#B8F2E6Người đã nhập &8[&f%used%&8]'
+    lore:
+      - '&#BFC7D5Ai nhập, lúc nào, IP nào'
+      - ''
+      - '&8[&#7CFC9AChuột trái để xem&8]'
+  reset-uses:
+    material: LAVA_BUCKET
+    name: '&#FF8A8AĐặt lại lượt đã dùng'
+    lore:
+      - '&#BFC7D5Xoá lịch sử nhập của mã,'
+      - '&#BFC7D5mọi người nhập lại được'
+      - ''
+      - '&8[&#FF8A8AChuột trái để đặt lại&8]'
+  delete:
+    material: BARRIER
+    name: '&#FF6B6BXoá mã'
+    lore:
+      - '&#BFC7D5Xoá mã và lịch sử nhập'
+      - ''
+      - '&8[&#FF8A8AChuột trái để xoá&8]'
+  back:
+    material: ARROW
+    name: '&#7FDBFFQuay lại'
+
+# O vùng vật phẩm (dùng như rương), I hướng dẫn, S lưu, C huỷ, X xoá hết, B quay lại (tự lưu)
+admin-items:
+  title: 'Vật phẩm - %code%'
+  layout:
+    - 'OOOOOOOOO'
+    - 'OOOOOOOOO'
+    - 'OOOOOOOOO'
+    - 'OOOOOOOOO'
+    - 'OOOOOOOOO'
+    - 'B#I#S#C#X'
+  info:
+    material: BOOK
+    name: '&#FFD166Hướng dẫn'
+    lore:
+      - '&#BFC7D5Bỏ đồ từ túi vào các ô,'
+      - '&#BFC7D5lấy ra để bỏ khỏi mã'
+      - ''
+      - '&#FFD166Lưu ý:'
+      - '&7• Người nhập nhận y hệt'
+      - '&7• Đồ bỏ vào được cất vào mã'
+      - '&7• Đóng menu là tự lưu'
+      - '&7• Muốn giữ đồ: bỏ bản sao'
+      - '&7  (creative: chuột giữa)'
+  save:
+    material: LIME_CONCRETE
+    name: '&#7CFC9ALưu'
+    lore:
+      - '&8[&#7CFC9AChuột trái để lưu&8]'
+  cancel:
+    material: RED_CONCRETE
+    name: '&#FF8A8AHuỷ'
+    lore:
+      - '&#BFC7D5Không lưu, đồ bạn vừa bỏ'
+      - '&#BFC7D5vào được trả lại túi'
+      - ''
+      - '&8[&#FF8A8AChuột trái để huỷ&8]'
+  clear:
+    material: LAVA_BUCKET
+    name: '&#FF6B6BXoá hết'
+    lore:
+      - '&#BFC7D5Bỏ mọi vật phẩm khỏi menu'
+      - ''
+      - '&8[&#FF8A8AChuột trái để xoá&8]'
+  back:
+    material: ARROW
+    name: '&#7FDBFFQuay lại &8[&7tự lưu&8]'
+
+# L các dòng, A thêm dòng, I biến dùng được, B quay lại, < > trang
+admin-lines:
+  title: '%kind% - %code%'
+  kind-commands: 'Lệnh console'
+  kind-messages: 'Tin nhắn'
+  layout:
+    - '#########'
+    - '#LLLLLLL#'
+    - '#LLLLLLL#'
+    - '#LLLLLLL#'
+    - '#########'
+    - 'B#<#A#>#I'
+  line:
+    name: '&f#%number%'
+    lore:
+      - '&f%line%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để sửa&8]'
+      - '&8[&#7FDBFFChuột phải để đưa lên&8]'
+      - '&8[&#7FDBFFShift + chuột trái để đưa xuống&8]'
+      - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+  empty:
+    material: BARRIER
+    name: '&#A8B0BDChưa có dòng nào'
+  add:
+    material: EMERALD
+    name: '&#7CFC9AThêm dòng'
+    lore:
+      - '&8[&#7CFC9AChuột trái để gõ dòng mới&8]'
+  info-commands:
+    material: BOOK
+    name: '&#FFD166Biến dùng được'
+    lore:
+      - '&7• &f%player% &7tên người nhập'
+      - '&7• &f%uuid% &7UUID người nhập'
+      - '&7• &f%code% &7tên mã'
+      - '&7• PlaceholderAPI nếu có'
+      - ''
+      - '&#FFD166Ví dụ:'
+      - '&7• &feco give %player% 50000'
+  info-messages:
+    material: BOOK
+    name: '&#FFD166Biến dùng được'
+    lore:
+      - '&7• &f%player% &7tên người nhập'
+      - '&7• &f%code% &7tên mã'
+      - '&7• Màu: & + mã, &#RRGGBB'
+      - ''
+      - '&#FFD166Ví dụ:'
+      - '&7• &f&#7CFC9A✔ Bạn nhận 50.000$'
+  back:
+    material: ARROW
+    name: '&#7FDBFFQuay lại'
+  previous:
+    material: ARROW
+    name: '&#7FDBFFTrang trước &8[&f%page%&7/&f%pages%&8]'
+  next:
+    material: ARROW
+    name: '&#7FDBFFTrang sau &8[&f%page%&7/&f%pages%&8]'
+
+# H người đã nhập (mới nhất trước), B quay lại, < > trang
+admin-history:
+  title: 'Người đã nhập - %code%'
+  layout:
+    - '#########'
+    - '#HHHHHHH#'
+    - '#HHHHHHH#'
+    - '#HHHHHHH#'
+    - '#HHHHHHH#'
+    - '<###B###>'
+  entry:
+    material: PLAYER_HEAD
+    name: '&f%player% &8[&7#%number%&8]'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Lúc: &f%time%'
+      - '&7• IP: &f%ip%'
+  loading:
+    material: HOPPER
+    name: '&#A8B0BDĐang tải...'
+  empty:
+    material: BARRIER
+    name: '&#A8B0BDChưa ai nhập mã này'
+  back:
+    material: ARROW
+    name: '&#7FDBFFQuay lại'
+  previous:
+    material: ARROW
+    name: '&#7FDBFFTrang trước &8[&f%page%&7/&f%pages%&8]'
+  next:
+    material: ARROW
+    name: '&#7FDBFFTrang sau &8[&f%page%&7/&f%pages%&8]'
+
+# I việc sẽ làm, Y đồng ý, N huỷ
+confirm:
+  title: 'Bạn chắc chứ?'
+  layout:
+    - '#########'
+    - '##Y#I#N##'
+    - '#########'
+  info:
+    material: PAPER
+    name: '&#FFD166%action%'
+    lore:
+      - '&#BFC7D5Không hoàn tác được'
+  yes:
+    material: LIME_CONCRETE
+    name: '&#7CFC9AĐồng ý'
+    lore:
+      - '&8[&#7CFC9AChuột trái để đồng ý&8]'
+  no:
+    material: RED_CONCRETE
+    name: '&#FF8A8AHuỷ'
+    lore:
+      - '&8[&#FF8A8AChuột trái để quay lại&8]'
+
+# T bật / tắt, M các mốc theo thứ tự chạy, A thêm mốc, K kết thúc mốc đang chạy, B quay lại, < > trang
+admin-milestones:
+  title: 'Mốc online'
+  layout:
+    - '####T####'
+    - '#MMMMMMM#'
+    - '#MMMMMMM#'
+    - '#########'
+    - 'B#<#A#>#K'
+  toggle-on:
+    material: LIME_DYE
+    name: '&#7CFC9AMốc online đang bật'
+    lore:
+      - '&#BFC7D5Bossbar hiện cho mọi người'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Đang online (tính mốc): &f%online%'
+      - ''
+      - '&8[&#FF8A8AChuột trái để tắt&8]'
+  toggle-off:
+    material: GRAY_DYE
+    name: '&#A8B0BDMốc online đang tắt'
+    lore:
+      - '&#BFC7D5Tắt thì mã của mốc bị khoá'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Đang online (tính mốc): &f%online%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để bật&8]'
+  milestone:
+    name: '&f#%number% &8- &#C9A0FF%target% người &8[%state%&8]'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Mã: &f%code%'
+      - '&7• Lượt còn: &f%left%'
+      - '&7• Lần đầu hiện: &f%first%'
+      - '&7• Hết hạn sau khi hiện: &f%expire%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để sửa&8]'
+      - '&8[&#7FDBFFChuột phải để đưa lên&8]'
+      - '&8[&#7FDBFFShift + chuột trái để đưa xuống&8]'
+      - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+  states:
+    SHOWN:
+      material: NETHER_STAR
+      name: '&#7CFC9AĐang hiện mã'
+    CURRENT:
+      material: CLOCK
+      name: '&#FFD166Đang chạy'
+    WAITING:
+      material: GRAY_DYE
+      name: '&#A8B0BDChờ tới lượt'
+    DONE:
+      material: MAP
+      name: '&#7FDBFFĐã xong'
+  empty:
+    material: BARRIER
+    name: '&#A8B0BDChưa có mốc nào'
+    lore:
+      - '&#BFC7D5Tạo mã trước, rồi bấm'
+      - '&#BFC7D5Thêm mốc'
+  add:
+    material: EMERALD
+    name: '&#7CFC9AThêm mốc'
+    lore:
+      - '&#BFC7D5Mốc mới thêm vào cuối'
+      - ''
+      - '&#FFD166Cách gõ:'
+      - '&7• &f<số người> <mã>'
+      - ''
+      - '&8[&#7CFC9AChuột trái để thêm&8]'
+  skip:
+    material: SHEARS
+    name: '&#FF8A8AKết thúc mốc đang chạy'
+    lore:
+      - '&#BFC7D5Mốc hiện tại xong ngay,'
+      - '&#BFC7D5mã của nó bị khoá,'
+      - '&#BFC7D5mốc kế tiếp chạy'
+      - ''
+      - '&8[&#FF8A8AChuột trái để kết thúc&8]'
+  back:
+    material: ARROW
+    name: '&#7FDBFFQuay lại'
+  previous:
+    material: ARROW
+    name: '&#7FDBFFTrang trước &8[&f%page%&7/&f%pages%&8]'
+  next:
+    material: ARROW
+    name: '&#7FDBFFTrang sau &8[&f%page%&7/&f%pages%&8]'
+
+# N thông tin, P số người, C mã, X hết hạn sau khi hiện, O màu thanh khi ẩn, R màu khi hiện,
+# Z chạy lại mốc, Y xoá mốc, B quay lại
+admin-milestone-edit:
+  title: 'Mốc %target% người'
+  layout:
+    - '####N####'
+    - 'P.C.X.O.R'
+    - '#########'
+    - 'B#####Z#Y'
+  header:
+    material: CLOCK
+    name: '&#C9A0FFMốc %target% người &8[&f%state%&8]'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Mã: &f%code%'
+      - '&7• Lượt còn: &f%left%'
+  players:
+    material: PLAYER_HEAD
+    name: '&#FFB86BSố người online &8[&f%target%&8]'
+    lore:
+      - '&#BFC7D5Đủ số này thì mã hiện'
+      - ''
+      - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
+      - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
+      - '&8[&#7FDBFFPhím Q để gõ số&8]'
+  code:
+    material: NAME_TAG
+    name: '&#7FDBFFMã &8[&f%code%&8]'
+    lore:
+      - '&#BFC7D5Mã hiện ra khi đủ người'
+      - ''
+      - '&8[&#7CFC9AChuột trái để gõ tên mã&8]'
+  expire:
+    material: RECOVERY_COMPASS
+    name: '&#FF8A8AHết hạn sau khi hiện &8[&f%expire%&8]'
+    lore:
+      - '&#BFC7D5Tính từ lần đầu mã hiện'
+      - '&#BFC7D5(tắt = theo hạn của mã)'
+      - ''
+      - '&8[&#7CFC9AChuột trái để +5 phút, shift +60&8]'
+      - '&8[&#FF8A8AChuột phải để -5 phút, shift -60&8]'
+      - '&8[&#7FDBFFPhím Q để gõ số phút&8]'
+  color:
+    material: YELLOW_STAINED_GLASS
+    name: '&#FFD166Màu khi ẩn mã &8[&f%color%&8]'
+    lore:
+      - '&8[&#7CFC9AChuột trái để đổi màu&8]'
+  revealed-color:
+    material: LIME_STAINED_GLASS
+    name: '&#7CFC9AMàu khi hiện mã &8[&f%revealed_color%&8]'
+    lore:
+      - '&8[&#7CFC9AChuột trái để đổi màu&8]'
+  reopen:
+    material: SPYGLASS
+    name: '&#7FDBFFChạy lại mốc'
+    lore:
+      - '&#BFC7D5Mốc chưa xong lại, mã lại'
+      - '&#BFC7D5khoá tới khi đủ người'
+      - ''
+      - '&8[&#7CFC9AChuột trái để chạy lại&8]'
+  delete:
+    material: BARRIER
+    name: '&#FF6B6BXoá mốc'
+    lore:
+      - '&#BFC7D5Mã vẫn còn, thành mã thường'
+      - ''
+      - '&8[&#FF8A8AChuột trái để xoá&8]'
+  back:
+    material: ARROW
+    name: '&#7FDBFFQuay lại'

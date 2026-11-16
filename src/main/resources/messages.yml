@@ -1,0 +1,174 @@
+# GenGiftCode - messages.yml: mọi tin nhắn chat / title / bossbar. '' = không gửi. Nhiều dòng thì dùng danh sách.
+# Màu: &a ... và &#RRGGBB. Dòng nào xoá đi thì dùng chữ mặc định của jar.
+
+player-only: '&#FF6B6B✘ Lệnh này chỉ dùng trong game'
+click-hover: '&7Bấm để điền &f%command%'
+
+help-player:
+  - '&#FFD166Giftcode'
+  - '&7• &f/%label% &8- &7mở menu Giftcode'
+  - '&7• &f/%label% <mã> &8- &7nhập mã nhận quà'
+  - '&7• &f/%label% list &8- &7các mã đang mở'
+  - '&8Mã phân biệt chữ hoa / thường'
+help-admin:
+  - '&#FFD166GenGiftCode &8- &7quản lý'
+  - '&7• &f/gca &8- &7menu quản lý mã'
+  - '&7• &f/gca create <mã> [-g] &8- &7tạo mã (-g = mở luôn menu vật phẩm)'
+  - '&7• &f/gca create <gốc> -r [số] [-c <mẫu>] &8- &7tạo hàng loạt'
+  - '&7• &f/gca edit|items|info <mã>'
+  - '&7• &f/gca enable|disable|del <mã>'
+  - '&7• &f/gca setperm <mã> <quyền|none>'
+  - '&7• &f/gca assign <mã> <người chơi> &8- &7phát quà, không tính lượt'
+  - '&7• &f/gca list &8- &7danh sách mã'
+  - '&7• &f/gca milestone &8- &7mốc online'
+  - '&7• &f/gca reload'
+
+# ---------------------------------------------------------------- gõ vào chat
+input-hint: '&7Gõ &f%cancel% &7để huỷ &8(&7tự huỷ sau &f%seconds% giây&8)'
+input-timeout: '&#FF6B6B✘ Hết thời gian gõ, đã huỷ'
+input-cancelled: '&#FFD166(!) Đã huỷ'
+input:
+  code: '&#FFD166(!) Gõ mã giftcode vào chat &8(&7đúng chữ hoa / thường&8)'
+  new-code: '&#FFD166(!) Gõ tên mã mới &8(&7chữ, số, _ -, tối đa 32 ký tự&8)'
+  batch: '&#FFD166(!) Gõ &f<gốc> <số> [mã mẫu] &#FFD166- ví dụ &fTET 20 TetMau'
+  batch-from: '&#FFD166(!) Gõ &f<gốc> <số> &#FFD166- các mã mới chép từ mã &f%code%'
+  permission: '&#FFD166(!) Gõ quyền cần có &8(&7none = bỏ quyền&8)'
+  start: '&#FFD166(!) Gõ giờ mở: &f2026-12-31 20:00&#FFD166, &f31/12/2026 20:00 &#FFD166hoặc sau &f2h30m &8(&7none = mở ngay&8)'
+  expiry: '&#FFD166(!) Gõ hạn dùng: &f2026-12-31 23:59&#FFD166, &f31/12/2026 23:59 &#FFD166hoặc &f7d&#FFD166, &f12h30m &8(&7none = không hết hạn&8)'
+  assign: '&#FFD166(!) Gõ tên người chơi đang online để phát quà'
+  duplicate: '&#FFD166(!) Gõ tên mã mới &8(&7chép mọi thứ trừ lượt đã dùng&8)'
+  rename: '&#FFD166(!) Gõ tên mới cho mã'
+  number: '&#FFD166(!) Gõ số &8(&7-1 = không giới hạn nếu ô đó cho phép&8)'
+  minutes: '&#FFD166(!) Gõ số phút hoặc kiểu &f2h30m &8(&70 = tắt&8)'
+  line-edit: '&#FFD166(!) Gõ dòng mới &8(&7đang là: &f%line%&8)'
+  command: '&#FFD166(!) Gõ lệnh console, không cần / &8(&7%player% %uuid% %code%&8)'
+  message: '&#FFD166(!) Gõ tin nhắn &8(&7màu & + mã, &#RRGGBB, %player% %code%&8)'
+  milestone-add: '&#FFD166(!) Gõ &f<số người> <mã> &#FFD166- ví dụ &f50 MocOnline50'
+  milestone-code: '&#FFD166(!) Gõ tên mã cho mốc này'
+
+# ---------------------------------------------------------------- nhập mã
+redeem:
+  not-found: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bkhông tồn tại &8(&7mã phân biệt chữ hoa / thường&8)'
+  disabled: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bđang tạm khoá'
+  not-started: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bchưa mở, mở sau &e%time%'
+  expired: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bđã hết hạn'
+  milestone-locked: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bthuộc mốc online, chưa mở &8(&7cần &e%target% &7người online&8)'
+  no-permission: '&#FF6B6B✘ Bạn không có quyền nhập mã &f%code%'
+  playtime: '&#FF6B6B✘ Bạn cần chơi đủ &e%need% &#FF6B6Bđể nhập mã này &8(&7hiện tại: &e%have%&8)'
+  exhausted: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bđã hết lượt nhập'
+  already: '&#FF6B6B✘ Bạn đã nhập mã &f%code% &#FF6B6Brồi'
+  player-limit: '&#FF6B6B✘ Bạn đã dùng hết &e%max% &#FF6B6Blượt của mã &f%code%'
+  ip-limit: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bđã được nhập đủ lượt từ địa chỉ IP của bạn'
+  # gửi khi mã không có tin nhắn riêng
+  success: '&#7CFC9A✔ Nhập mã &f%code% &#7CFC9Athành công'
+  items-dropped: '&#FFD166(!) Túi đồ đầy: &f%count% &#FFD166vật phẩm đã rơi dưới chân bạn'
+
+# ---------------------------------------------------------------- /giftcode list (bấm vào dòng = điền lệnh)
+list:
+  empty: '&#FFD166(!) Hiện không có giftcode nào đang mở'
+  header: '&#FFD166Giftcode đang mở &8(&f%count%&8)'
+  entry: ' &#7FDBFF%code% &8- &7còn &e%left% &7lượt &8- &7hết hạn sau &e%time%'
+  entry-no-expiry: ' &#7FDBFF%code% &8- &7còn &e%left% &7lượt'
+  entry-redeemed: ' &f%code% &8- &#7CFC9AĐã nhập'
+  entry-milestone: ' &#C9A0FF%code% &8- &7mốc online &e%target% &7người &8- &7còn &e%left% &7lượt'
+  entry-milestone-hidden: ' &#C9A0FF%code% &8- &7mốc online &e%online%&7/&e%target% &7người'
+  footer: '&8Bấm vào 1 dòng để điền lệnh, gõ đúng chữ hoa / thường'
+
+# ---------------------------------------------------------------- mốc online
+milestone:
+  reveal-chat:
+    - ''
+    - '&#7CFC9A✔ Đã đủ &f%target% &#7CFC9Angười online!'
+    - '&7Mã giftcode: &#FFD166%code% &8(&7bấm để điền lệnh&8)'
+    - '&7Nhập: &f/giftcode %code% &8- &7còn &e%left% &7lượt'
+    - ''
+  reveal-title: '&#7CFC9AMốc %target% người online'
+  reveal-subtitle: '&7Mã: &#FFD166%code%'
+  again-chat:
+    - '&#7CFC9A✔ Đủ lại &f%target% &#7CFC9Angười online: mã &#FFD166%code% &#7CFC9Ađã hiện lại &8(&7bấm để điền lệnh&8)'
+  again-title: ''
+  again-subtitle: ''
+  next: '&#FFD166(!) Mốc online tiếp theo: &f%target% &#FFD166người'
+  all-done: '&#FFD166(!) Đã hết mốc online'
+
+# Chữ trên bossbar. %online% %target% %need% %code% %left% %max%
+bossbar:
+  # chưa đủ người lần nào
+  waiting: '&#FFD166Mốc online &f%online%&7/&f%target% &8- &7Mã: &f******** &8- &7Còn &e%need% &7người nữa'
+  # đã hiện trước đó, giờ tụt dưới mốc (vẫn nhập được nếu biết mã)
+  hidden: '&#FFD166Mốc online &f%online%&7/&f%target% &8- &7Mã đang ẩn &f******** &8- &7Còn &e%need% &7người để hiện lại'
+  revealed: '&#7CFC9AMốc %target% người &8- &7Mã: &f%code% &8- &7Nhập &f/giftcode %code% &8- &7Còn &e%left%&7/&e%max% &7lượt'
+  revealed-unlimited: '&#7CFC9AMốc %target% người &8- &7Mã: &f%code% &8- &7Nhập &f/giftcode %code%'
+
+# ---------------------------------------------------------------- quản lý
+admin:
+  usage: '&#FF6B6B✘ Cách dùng: &f%usage%'
+  not-found: '&#FF6B6B✘ Không có mã &f%code%'
+  name-invalid: '&#FF6B6B✘ Tên &f%code% &#FF6B6Bkhông hợp lệ &8(&7chữ, số, _ -, tối đa 32 ký tự&8)'
+  name-reserved: '&#FF6B6B✘ &f%code% &#FF6B6Blà từ của lệnh /giftcode, chọn tên khác'
+  name-taken: '&#FF6B6B✘ Đã có mã &f%code% &#FF6B6B(hoặc cùng chữ khác hoa / thường)'
+  created: '&#7CFC9A✔ Đã tạo mã &f%code%'
+  deleted: '&#7CFC9A✔ Đã xoá mã &f%code%'
+  enabled: '&#7CFC9A✔ Đã bật mã &f%code%'
+  disabled: '&#7CFC9A✔ Đã tắt mã &f%code%'
+  perm-set: '&#7CFC9A✔ Quyền của mã &f%code%&#7CFC9A: &f%permission%'
+  assigned: '&#7CFC9A✔ Đã phát quà của mã &f%code% &#7CFC9Acho &f%player% &8(&7không tính lượt&8)'
+  player-offline: '&#FF6B6B✘ &f%player% &#FF6B6Bkhông online'
+  reloaded: '&#7CFC9A✔ Đã đọc lại file của GenGiftCode'
+  batch-usage: '&#FF6B6B✘ Cách dùng: &f/gca create <gốc> -r [số] [-c <mẫu>]'
+  batch-done: '&#7CFC9A✔ Đã tạo &f%count% &#7CFC9Amã &8(&7bấm vào mã để copy&8)'
+  batch-line: ' &7• &f%code%'
+  duplicated: '&#7CFC9A✔ Đã chép mã &f%code% &#7CFC9Athành &f%new%'
+  renamed: '&#7CFC9A✔ Đã đổi tên &f%code% &#7CFC9Athành &f%new%'
+  uses-reset: '&#7CFC9A✔ Đã đặt lại lượt đã dùng của mã &f%code%'
+  bad-date: '&#FF6B6B✘ Không đọc được &f%input% &#FF6B6B- ví dụ &f2026-12-31 23:59&#FF6B6B, &f7d&#FF6B6B, &f12h30m'
+  bad-number: '&#FF6B6B✘ &f%input% &#FF6B6Bkhông phải số hợp lệ'
+  items-too-many: '&#FFD166(!) Mã có nhiều vật phẩm hơn số ô (&f%max%&#FFD166), phần dư sẽ mất nếu lưu'
+  items-saved: '&#7CFC9A✔ Đã lưu &f%count% &#7CFC9Avật phẩm cho mã &f%code%'
+  items-cancelled: '&#FFD166(!) Không lưu thay đổi vật phẩm của mã &f%code%&#FFD166, đồ bạn bỏ vào đã trả lại'
+  milestone-usage: '&#FF6B6B✘ Gõ &f<số người> <mã>&#FF6B6B, ví dụ &f50 MocOnline50'
+  milestone-added: '&#7CFC9A✔ Đã thêm mốc &f%target% &#7CFC9Angười với mã &f%code%'
+  milestone-none: '&#FF6B6B✘ Không có mốc nào đang chạy'
+  list-empty: '&#FFD166(!) Chưa có mã nào, tạo bằng &f/gca create <mã>'
+  list-header: '&#FFD166Giftcode &8(&f%count%&8) &8- &7bấm vào dòng để sửa'
+  list-entry: ' &f%code% &8- %status% &8- &7đã dùng &e%used%&7/&e%max%'
+  info:
+    - '&#FFD166Mã &f%code% &8- %status%'
+    - '&7• Đã dùng: &f%used%&7/&f%max%'
+    - '&7• Mỗi người: &f%player_max% &8- &7Mỗi IP: &f%ip_max%'
+    - '&7• Thời gian chơi cần: &f%playtime%'
+    - '&7• Quyền: &f%permission%'
+    - '&7• Mở: &f%start% &8- &7Hết hạn: &f%expiry%'
+    - '&7• Hiện trong danh sách: &f%listed% &8- &7Mốc online: &f%milestone%'
+    - '&7• Vật phẩm: &f%items% &8- &7Lệnh: &f%commands% &8- &7Tin nhắn: &f%messages%'
+  info-recent-header: '&#FFD166Người nhập gần nhất:'
+  info-recent: ' &7• &f%player% &8- &7%time% &8- &7%ip%'
+
+# chữ trong menu xác nhận
+action:
+  delete: 'Xoá mã %code%'
+  reset-uses: 'Đặt lại lượt đã dùng của mã %code%'
+  delete-milestone: 'Xoá mốc %target% người'
+  skip-milestone: 'Kết thúc mốc %target% người ngay'
+  reopen-milestone: 'Chạy lại mốc %target% người'
+
+# từ dùng chung
+unlimited: 'không giới hạn'
+none: 'không có'
+'off': 'tắt'
+'on': 'bật'
+'yes': 'có'
+'no': 'không'
+now: 'mở ngay'
+never: 'không hết hạn'
+ended: 'đã hết'
+milestone-of: 'mốc %target% người'
+code-missing: 'mã chưa tạo'
+never-shown: 'chưa hiện'
+milestone-done: 'đã xong'
+milestone-open: 'chưa xong'
+units:
+  day: 'ngày'
+  hour: 'giờ'
+  minute: 'phút'
+  second: 'giây'

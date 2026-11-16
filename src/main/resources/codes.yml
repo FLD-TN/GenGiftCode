@@ -1,0 +1,18 @@
+# GenGiftCode - codes.yml: mỗi mã 1 mục, tên mã phân biệt chữ hoa / thường.
+# Tạo / sửa bằng menu /gca (tự ghi file). Sửa tay xong gõ /gca reload.
+# Ví dụ:
+# TetGenPvP26:
+#   enabled: true
+#   max-uses: 100            # tổng lượt, -1 = không giới hạn
+#   player-max-uses: 1       # lượt mỗi người, -1 = không giới hạn
+#   ip-max-uses: 1           # lượt mỗi IP, 0 = tắt
+#   required-playtime: 60    # phút chơi cần có, 0 = tắt
+#   permission: ''           # trống = ai cũng nhập được
+#   start: ''                # 'yyyy-MM-dd HH:mm', trống = mở ngay
+#   expiry: '2026-12-31 23:59'  # trống = không hết hạn
+#   listed: true             # hiện trong /giftcode list
+#   commands:
+#     - 'eco give %player% 50000'
+#   messages:
+#     - '&#7CFC9A✔ &fBạn nhận được &a50.000$'
+#   items: []                # do menu ghi, không sửa tay

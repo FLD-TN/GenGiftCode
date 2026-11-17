@@ -33,9 +33,11 @@ public final class Messages {
 
     public void send(CommandSender to, String key, Object... kv) {
         List<String> l = yml.list(key);
+        // one line = a message: prefix; several lines = a block (help, list): no prefix
+        String prefix = l.size() == 1 ? yml.str("prefix", "") : "";
         for (String line : l) {
             if (line.isEmpty()) continue;
-            String s = Text.fill(line, kv);
+            String s = prefix + Text.fill(line, kv);
             if (to instanceof Player p) s = Papi.apply(p, s);
             to.sendMessage(Text.color(s));
         }

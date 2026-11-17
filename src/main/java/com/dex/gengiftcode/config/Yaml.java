@@ -48,7 +48,31 @@ public final class Yaml {
                 own = new YamlConfiguration();
             }
         }
+        dropOldText(own, plugin.getResource("old-text/" + name));
         return new Yaml(own, bundled);
+    }
+
+    /**
+     * The jar's {@code old-text/<file>}: texts a release replaced. A server line still holding one of them is cleared
+     * in memory so the jar's new text applies; lines changed by hand stay.
+     */
+    static void dropOldText(YamlConfiguration own, InputStream old) {
+        if (old == null) return;
+        YamlConfiguration o = new YamlConfiguration();
+        try (InputStream in = old) {
+            o.load(new InputStreamReader(in, StandardCharsets.UTF_8));
+        } catch (IOException | InvalidConfigurationException e) {
+            return;
+        }
+        for (String k : o.getKeys(true)) {
+            if (o.isConfigurationSection(k) || !own.isSet(k)) continue;
+            Object now = own.get(k);
+            Object was = o.get(k);
+            boolean same = now instanceof java.util.List<?> l && was instanceof java.util.List<?> w
+                    ? l.stream().map(String::valueOf).toList().equals(w.stream().map(String::valueOf).toList())
+                    : String.valueOf(now).equals(String.valueOf(was));
+            if (same) own.set(k, null);
+        }
     }
 
     /** An empty file with no defaults (tests, sections built in code). */

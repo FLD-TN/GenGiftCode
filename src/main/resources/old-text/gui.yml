@@ -1,0 +1,352 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+player:
+  milestone-shown:
+    lore:
+    - '&#BFC7D5Đã đủ người, mã đang hiện'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Mã: &#FFD166%code%'
+    - '&7• Lượt còn: &f%left%'
+    - ''
+    - '&8[&#7FDBFFGõ /giftcode %code% để nhập&8]'
+  code:
+    lore:
+    - '&#BFC7D5Giftcode đang mở'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Lượt còn: &f%left%'
+    - '&7• Hết hạn sau: &f%expiry%'
+    - '%conditions%'
+    - ''
+    - '&8[&#7FDBFFGõ /giftcode %code% để nhập&8]'
+  input:
+    lore:
+    - '&#BFC7D5Gõ mã giftcode vào chat'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nhập mã&8]'
+gencore-tab:
+  icon:
+    lore:
+    - '&#BFC7D5Nhập mã nhận quà, xem các'
+    - '&#BFC7D5mã đang mở và mốc online'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+admin-list:
+  code:
+    lore:
+    - '&#FFD166Thông tin:'
+    - '&7• Đã dùng: &f%used%&7/&f%max%'
+    - '&7• Hết hạn: &f%expiry_left%'
+    - '&7• Mỗi người: &f%player_max% &8- &7Mỗi IP: &f%ip_max%'
+    - '&7• Thời gian chơi: &f%playtime%'
+    - '&7• Quyền: &f%permission%'
+    - '&7• Mốc online: &f%milestone%'
+    - ''
+    - '&#FFD166Phần thưởng:'
+    - '&7• Vật phẩm: &f%items% &8- &7Lệnh: &f%commands%'
+    - '&7• Tin nhắn: &f%messages%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để sửa&8]'
+    - '&8[&#7FDBFFChuột phải để bật / tắt&8]'
+    - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+  new:
+    lore:
+    - '&#BFC7D5Tạo 1 mã mới rồi mở'
+    - '&#BFC7D5menu sửa mã'
+    - ''
+    - '&8[&#7CFC9AChuột trái để tạo&8]'
+  batch:
+    lore:
+    - '&#BFC7D5Gốc + 8 ký tự ngẫu nhiên'
+    - '&#BFC7D5Ví dụ: TETa8Kp2mQz'
+    - ''
+    - '&#FFD166Cách gõ:'
+    - '&7• &f<gốc> <số> [mã mẫu]'
+    - '&7• Có mã mẫu: chép quà và'
+    - '&7  điều kiện của mã đó'
+    - ''
+    - '&8[&#7CFC9AChuột trái để tạo&8]'
+  filter:
+    lore:
+    - '&#BFC7D5Chọn mã muốn xem'
+    - ''
+    - '&8[&#7CFC9AChuột trái để đổi&8]'
+  milestones:
+    lore:
+    - '&#BFC7D5Mã hiện trên bossbar khi'
+    - '&#BFC7D5đủ người online'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Số mốc: &f%count%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+  reload:
+    lore:
+    - '&#BFC7D5Đọc lại config, codes,'
+    - '&#BFC7D5milestones, messages, gui'
+    - ''
+    - '&8[&#7CFC9AChuột trái để đọc lại&8]'
+admin-edit:
+  enabled-on:
+    lore:
+    - '&#BFC7D5Tắt thì không ai nhập được'
+    - ''
+    - '&8[&#FF8A8AChuột trái để tắt&8]'
+  enabled-off:
+    lore:
+    - '&#BFC7D5Người chơi chưa nhập được'
+    - ''
+    - '&8[&#7CFC9AChuột trái để bật&8]'
+  max-uses:
+    lore:
+    - '&#BFC7D5Số lần cả server nhập'
+    - '&#BFC7D5được mã này'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Đã dùng: &f%used%'
+    - '&7• -1 = không giới hạn'
+    - ''
+    - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
+    - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
+    - '&8[&#7FDBFFPhím Q để gõ số&8]'
+  player-max-uses:
+    lore:
+    - '&#BFC7D5Mỗi người nhập được'
+    - '&#BFC7D5bao nhiêu lần'
+    - ''
+    - '&#FFD166Lưu ý:'
+    - '&7• -1 = không giới hạn'
+    - ''
+    - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
+    - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
+    - '&8[&#7FDBFFPhím Q để gõ số&8]'
+  ip-max-uses:
+    lore:
+    - '&#BFC7D5Nhiều acc cùng 1 IP nhập'
+    - '&#BFC7D5được tổng bao nhiêu lần'
+    - ''
+    - '&#FFD166Lưu ý:'
+    - '&7• 0 = tắt'
+    - '&7• Tính IP của từng lần nhập'
+    - ''
+    - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
+    - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
+    - '&8[&#7FDBFFPhím Q để gõ số&8]'
+  playtime:
+    lore:
+    - '&#BFC7D5Phải chơi đủ bao lâu'
+    - '&#BFC7D5mới nhập được (tính phút)'
+    - ''
+    - '&#FFD166Lưu ý:'
+    - '&7• Cùng số với /playtime'
+    - '&7• 0 = tắt'
+    - ''
+    - '&8[&#7CFC9AChuột trái để +10, shift +60&8]'
+    - '&8[&#FF8A8AChuột phải để -10, shift -60&8]'
+    - '&8[&#7FDBFFPhím Q để gõ số phút&8]'
+  permission:
+    lore:
+    - '&#BFC7D5Chỉ người có quyền này'
+    - '&#BFC7D5mới nhập và thấy mã'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gõ quyền&8]'
+  start:
+    lore:
+    - '&#BFC7D5Trước giờ này chưa nhập được'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gõ giờ&8]'
+    - '&8[&#FF8A8AShift + chuột phải để mở ngay&8]'
+  expiry:
+    lore:
+    - '&#BFC7D5Sau giờ này mã hết hạn'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Còn: &f%expiry_left%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gõ hạn&8]'
+    - '&8[&#FF8A8AShift + chuột phải để bỏ hạn&8]'
+  listed-on:
+    lore:
+    - '&#BFC7D5Người chơi thấy mã trong'
+    - '&#BFC7D5/giftcode list và menu'
+    - ''
+    - '&8[&#FF8A8AChuột trái để ẩn&8]'
+  listed-off:
+    lore:
+    - '&#BFC7D5Mã bí mật: ai biết mã'
+    - '&#BFC7D5thì vẫn nhập được'
+    - ''
+    - '&8[&#7CFC9AChuột trái để hiện&8]'
+  items:
+    lore:
+    - '&#BFC7D5Người nhập mã nhận đúng'
+    - '&#BFC7D5những món trong này'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+  commands:
+    lore:
+    - '&#BFC7D5Lệnh chạy bằng console'
+    - '&#BFC7D5khi có người nhập mã'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+  messages:
+    lore:
+    - '&#BFC7D5Tin nhắn gửi người nhập'
+    - '&#BFC7D5mã (trống = tin mặc định)'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+  assign:
+    lore:
+    - '&#BFC7D5Phát quà thẳng, bỏ qua mọi'
+    - '&#BFC7D5điều kiện, không tính lượt'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gõ tên&8]'
+  duplicate:
+    lore:
+    - '&#BFC7D5Mã mới cùng quà và điều'
+    - '&#BFC7D5kiện, lượt dùng từ 0'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gõ tên mới&8]'
+  rename:
+    lore:
+    - '&#BFC7D5Giữ lượt đã dùng và mốc'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gõ tên mới&8]'
+  batch:
+    lore:
+    - '&#BFC7D5Các mã mới chép quà và'
+    - '&#BFC7D5điều kiện của mã này'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gõ gốc + số&8]'
+  history:
+    lore:
+    - '&#BFC7D5Ai nhập, lúc nào, IP nào'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem&8]'
+  reset-uses:
+    lore:
+    - '&#BFC7D5Xoá lịch sử nhập của mã,'
+    - '&#BFC7D5mọi người nhập lại được'
+    - ''
+    - '&8[&#FF8A8AChuột trái để đặt lại&8]'
+  delete:
+    lore:
+    - '&#BFC7D5Xoá mã và lịch sử nhập'
+    - ''
+    - '&8[&#FF8A8AChuột trái để xoá&8]'
+admin-items:
+  save:
+    lore:
+    - '&8[&#7CFC9AChuột trái để lưu&8]'
+  cancel:
+    lore:
+    - '&#BFC7D5Không lưu, đồ bạn vừa bỏ'
+    - '&#BFC7D5vào được trả lại túi'
+    - ''
+    - '&8[&#FF8A8AChuột trái để huỷ&8]'
+  clear:
+    lore:
+    - '&#BFC7D5Bỏ mọi vật phẩm khỏi menu'
+    - ''
+    - '&8[&#FF8A8AChuột trái để xoá&8]'
+admin-lines:
+  line:
+    lore:
+    - '&f%line%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để sửa&8]'
+    - '&8[&#7FDBFFChuột phải để đưa lên&8]'
+    - '&8[&#7FDBFFShift + chuột trái để đưa xuống&8]'
+    - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+  add:
+    lore:
+    - '&8[&#7CFC9AChuột trái để gõ dòng mới&8]'
+confirm:
+  true:
+    lore:
+    - '&8[&#7CFC9AChuột trái để đồng ý&8]'
+  false:
+    lore:
+    - '&8[&#FF8A8AChuột trái để quay lại&8]'
+admin-milestones:
+  toggle-on:
+    lore:
+    - '&#BFC7D5Bossbar hiện cho mọi người'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Đang online (tính mốc): &f%online%'
+    - ''
+    - '&8[&#FF8A8AChuột trái để tắt&8]'
+  toggle-off:
+    lore:
+    - '&#BFC7D5Tắt thì mã của mốc bị khoá'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Đang online (tính mốc): &f%online%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để bật&8]'
+  milestone:
+    lore:
+    - '&#FFD166Thông tin:'
+    - '&7• Mã: &f%code%'
+    - '&7• Lượt còn: &f%left%'
+    - '&7• Lần đầu hiện: &f%first%'
+    - '&7• Hết hạn sau khi hiện: &f%expire%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để sửa&8]'
+    - '&8[&#7FDBFFChuột phải để đưa lên&8]'
+    - '&8[&#7FDBFFShift + chuột trái để đưa xuống&8]'
+    - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+  add:
+    lore:
+    - '&#BFC7D5Mốc mới thêm vào cuối'
+    - ''
+    - '&#FFD166Cách gõ:'
+    - '&7• &f<số người> <mã>'
+    - ''
+    - '&8[&#7CFC9AChuột trái để thêm&8]'
+  skip:
+    lore:
+    - '&#BFC7D5Mốc hiện tại xong ngay,'
+    - '&#BFC7D5mã của nó bị khoá,'
+    - '&#BFC7D5mốc kế tiếp chạy'
+    - ''
+    - '&8[&#FF8A8AChuột trái để kết thúc&8]'
+admin-milestone-edit:
+  players:
+    lore:
+    - '&#BFC7D5Đủ số này thì mã hiện'
+    - ''
+    - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
+    - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
+    - '&8[&#7FDBFFPhím Q để gõ số&8]'
+  code:
+    lore:
+    - '&#BFC7D5Mã hiện ra khi đủ người'
+    - ''
+    - '&8[&#7CFC9AChuột trái để gõ tên mã&8]'
+  expire:
+    lore:
+    - '&#BFC7D5Tính từ lần đầu mã hiện'
+    - '&#BFC7D5(tắt = theo hạn của mã)'
+    - ''
+    - '&8[&#7CFC9AChuột trái để +5 phút, shift +60&8]'
+    - '&8[&#FF8A8AChuột phải để -5 phút, shift -60&8]'
+    - '&8[&#7FDBFFPhím Q để gõ số phút&8]'
+  color:
+    lore:
+    - '&8[&#7CFC9AChuột trái để đổi màu&8]'
+  revealed-color:
+    lore:
+    - '&8[&#7CFC9AChuột trái để đổi màu&8]'
+  reopen:
+    lore:
+    - '&#BFC7D5Mốc chưa xong lại, mã lại'
+    - '&#BFC7D5khoá tới khi đủ người'
+    - ''
+    - '&8[&#7CFC9AChuột trái để chạy lại&8]'
+  delete:
+    lore:
+    - '&#BFC7D5Mã vẫn còn, thành mã thường'
+    - ''
+    - '&8[&#FF8A8AChuột trái để xoá&8]'

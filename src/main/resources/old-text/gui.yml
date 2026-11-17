@@ -8,7 +8,7 @@ player:
     - '&7• Mã: &#FFD166%code%'
     - '&7• Lượt còn: &f%left%'
     - ''
-    - '&8[&#7FDBFFGõ /giftcode %code% để nhập&8]'
+    - '&#FFD24C▸ &eGõ /giftcode %code% để nhập'
   code:
     lore:
     - '&#BFC7D5Giftcode đang mở'
@@ -18,19 +18,19 @@ player:
     - '&7• Hết hạn sau: &f%expiry%'
     - '%conditions%'
     - ''
-    - '&8[&#7FDBFFGõ /giftcode %code% để nhập&8]'
+    - '&#FFD24C▸ &eGõ /giftcode %code% để nhập'
   input:
     lore:
     - '&#BFC7D5Gõ mã giftcode vào chat'
     - ''
-    - '&8[&#7CFC9AChuột trái để nhập mã&8]'
+    - '&#FFD24C▸ &eChuột trái để nhập mã'
 gencore-tab:
   icon:
     lore:
     - '&#BFC7D5Nhập mã nhận quà, xem các'
     - '&#BFC7D5mã đang mở và mốc online'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
 admin-list:
   code:
     lore:
@@ -46,15 +46,15 @@ admin-list:
     - '&7• Vật phẩm: &f%items% &8- &7Lệnh: &f%commands%'
     - '&7• Tin nhắn: &f%messages%'
     - ''
-    - '&8[&#7CFC9AChuột trái để sửa&8]'
-    - '&8[&#7FDBFFChuột phải để bật / tắt&8]'
-    - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+    - '&#FFD24C▸ &eChuột trái để sửa'
+    - '&#FFD24C▸ &eChuột phải để bật / tắt'
+    - '&#FF7575▸ &cShift + chuột phải để xoá'
   new:
     lore:
     - '&#BFC7D5Tạo 1 mã mới rồi mở'
     - '&#BFC7D5menu sửa mã'
     - ''
-    - '&8[&#7CFC9AChuột trái để tạo&8]'
+    - '&#FFD24C▸ &eChuột trái để tạo'
   batch:
     lore:
     - '&#BFC7D5Gốc + 8 ký tự ngẫu nhiên'
@@ -65,12 +65,12 @@ admin-list:
     - '&7• Có mã mẫu: chép quà và'
     - '&7  điều kiện của mã đó'
     - ''
-    - '&8[&#7CFC9AChuột trái để tạo&8]'
+    - '&#FFD24C▸ &eChuột trái để tạo'
   filter:
     lore:
     - '&#BFC7D5Chọn mã muốn xem'
     - ''
-    - '&8[&#7CFC9AChuột trái để đổi&8]'
+    - '&#FFD24C▸ &eChuột trái để đổi'
   milestones:
     lore:
     - '&#BFC7D5Mã hiện trên bossbar khi'
@@ -79,24 +79,24 @@ admin-list:
     - '&#FFD166Thông tin:'
     - '&7• Số mốc: &f%count%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   reload:
     lore:
     - '&#BFC7D5Đọc lại config, codes,'
     - '&#BFC7D5milestones, messages, gui'
     - ''
-    - '&8[&#7CFC9AChuột trái để đọc lại&8]'
+    - '&#FFD24C▸ &eChuột trái để đọc lại'
 admin-edit:
   enabled-on:
     lore:
     - '&#BFC7D5Tắt thì không ai nhập được'
     - ''
-    - '&8[&#FF8A8AChuột trái để tắt&8]'
+    - '&#FF7575▸ &cChuột trái để tắt'
   enabled-off:
     lore:
     - '&#BFC7D5Người chơi chưa nhập được'
     - ''
-    - '&8[&#7CFC9AChuột trái để bật&8]'
+    - '&#FFD24C▸ &eChuột trái để bật'
   max-uses:
     lore:
     - '&#BFC7D5Số lần cả server nhập'
@@ -106,9 +106,9 @@ admin-edit:
     - '&7• Đã dùng: &f%used%'
     - '&7• -1 = không giới hạn'
     - ''
-    - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
-    - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
-    - '&8[&#7FDBFFPhím Q để gõ số&8]'
+    - '&#FFD24C▸ &eChuột trái để +1, shift +10'
+    - '&#FF7575▸ &cChuột phải để -1, shift -10'
+    - '&#FFD24C▸ &ePhím Q để gõ số'
   player-max-uses:
     lore:
     - '&#BFC7D5Mỗi người nhập được'
@@ -117,9 +117,9 @@ admin-edit:
     - '&#FFD166Lưu ý:'
     - '&7• -1 = không giới hạn'
     - ''
-    - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
-    - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
-    - '&8[&#7FDBFFPhím Q để gõ số&8]'
+    - '&#FFD24C▸ &eChuột trái để +1, shift +10'
+    - '&#FF7575▸ &cChuột phải để -1, shift -10'
+    - '&#FFD24C▸ &ePhím Q để gõ số'
   ip-max-uses:
     lore:
     - '&#BFC7D5Nhiều acc cùng 1 IP nhập'
@@ -129,9 +129,9 @@ admin-edit:
     - '&7• 0 = tắt'
     - '&7• Tính IP của từng lần nhập'
     - ''
-    - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
-    - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
-    - '&8[&#7FDBFFPhím Q để gõ số&8]'
+    - '&#FFD24C▸ &eChuột trái để +1, shift +10'
+    - '&#FF7575▸ &cChuột phải để -1, shift -10'
+    - '&#FFD24C▸ &ePhím Q để gõ số'
   playtime:
     lore:
     - '&#BFC7D5Phải chơi đủ bao lâu'
@@ -141,21 +141,21 @@ admin-edit:
     - '&7• Cùng số với /playtime'
     - '&7• 0 = tắt'
     - ''
-    - '&8[&#7CFC9AChuột trái để +10, shift +60&8]'
-    - '&8[&#FF8A8AChuột phải để -10, shift -60&8]'
-    - '&8[&#7FDBFFPhím Q để gõ số phút&8]'
+    - '&#FFD24C▸ &eChuột trái để +10, shift +60'
+    - '&#FF7575▸ &cChuột phải để -10, shift -60'
+    - '&#FFD24C▸ &ePhím Q để gõ số phút'
   permission:
     lore:
     - '&#BFC7D5Chỉ người có quyền này'
     - '&#BFC7D5mới nhập và thấy mã'
     - ''
-    - '&8[&#7CFC9AChuột trái để gõ quyền&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ quyền'
   start:
     lore:
     - '&#BFC7D5Trước giờ này chưa nhập được'
     - ''
-    - '&8[&#7CFC9AChuột trái để gõ giờ&8]'
-    - '&8[&#FF8A8AShift + chuột phải để mở ngay&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ giờ'
+    - '&#FF7575▸ &cShift + chuột phải để mở ngay'
   expiry:
     lore:
     - '&#BFC7D5Sau giờ này mã hết hạn'
@@ -163,111 +163,111 @@ admin-edit:
     - '&#FFD166Thông tin:'
     - '&7• Còn: &f%expiry_left%'
     - ''
-    - '&8[&#7CFC9AChuột trái để gõ hạn&8]'
-    - '&8[&#FF8A8AShift + chuột phải để bỏ hạn&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ hạn'
+    - '&#FF7575▸ &cShift + chuột phải để bỏ hạn'
   listed-on:
     lore:
     - '&#BFC7D5Người chơi thấy mã trong'
     - '&#BFC7D5/giftcode list và menu'
     - ''
-    - '&8[&#FF8A8AChuột trái để ẩn&8]'
+    - '&#FF7575▸ &cChuột trái để ẩn'
   listed-off:
     lore:
     - '&#BFC7D5Mã bí mật: ai biết mã'
     - '&#BFC7D5thì vẫn nhập được'
     - ''
-    - '&8[&#7CFC9AChuột trái để hiện&8]'
+    - '&#FFD24C▸ &eChuột trái để hiện'
   items:
     lore:
     - '&#BFC7D5Người nhập mã nhận đúng'
     - '&#BFC7D5những món trong này'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   commands:
     lore:
     - '&#BFC7D5Lệnh chạy bằng console'
     - '&#BFC7D5khi có người nhập mã'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   messages:
     lore:
     - '&#BFC7D5Tin nhắn gửi người nhập'
     - '&#BFC7D5mã (trống = tin mặc định)'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   assign:
     lore:
     - '&#BFC7D5Phát quà thẳng, bỏ qua mọi'
     - '&#BFC7D5điều kiện, không tính lượt'
     - ''
-    - '&8[&#7CFC9AChuột trái để gõ tên&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ tên'
   duplicate:
     lore:
     - '&#BFC7D5Mã mới cùng quà và điều'
     - '&#BFC7D5kiện, lượt dùng từ 0'
     - ''
-    - '&8[&#7CFC9AChuột trái để gõ tên mới&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ tên mới'
   rename:
     lore:
     - '&#BFC7D5Giữ lượt đã dùng và mốc'
     - ''
-    - '&8[&#7CFC9AChuột trái để gõ tên mới&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ tên mới'
   batch:
     lore:
     - '&#BFC7D5Các mã mới chép quà và'
     - '&#BFC7D5điều kiện của mã này'
     - ''
-    - '&8[&#7CFC9AChuột trái để gõ gốc + số&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ gốc + số'
   history:
     lore:
     - '&#BFC7D5Ai nhập, lúc nào, IP nào'
     - ''
-    - '&8[&#7CFC9AChuột trái để xem&8]'
+    - '&#FFD24C▸ &eChuột trái để xem'
   reset-uses:
     lore:
     - '&#BFC7D5Xoá lịch sử nhập của mã,'
     - '&#BFC7D5mọi người nhập lại được'
     - ''
-    - '&8[&#FF8A8AChuột trái để đặt lại&8]'
+    - '&#FF7575▸ &cChuột trái để đặt lại'
   delete:
     lore:
     - '&#BFC7D5Xoá mã và lịch sử nhập'
     - ''
-    - '&8[&#FF8A8AChuột trái để xoá&8]'
+    - '&#FF7575▸ &cChuột trái để xoá'
 admin-items:
   save:
     lore:
-    - '&8[&#7CFC9AChuột trái để lưu&8]'
+    - '&#FFD24C▸ &eChuột trái để lưu'
   cancel:
     lore:
     - '&#BFC7D5Không lưu, đồ bạn vừa bỏ'
     - '&#BFC7D5vào được trả lại túi'
     - ''
-    - '&8[&#FF8A8AChuột trái để huỷ&8]'
+    - '&#FF7575▸ &cChuột trái để huỷ'
   clear:
     lore:
     - '&#BFC7D5Bỏ mọi vật phẩm khỏi menu'
     - ''
-    - '&8[&#FF8A8AChuột trái để xoá&8]'
+    - '&#FF7575▸ &cChuột trái để xoá'
 admin-lines:
   line:
     lore:
     - '&f%line%'
     - ''
-    - '&8[&#7CFC9AChuột trái để sửa&8]'
-    - '&8[&#7FDBFFChuột phải để đưa lên&8]'
-    - '&8[&#7FDBFFShift + chuột trái để đưa xuống&8]'
-    - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+    - '&#FFD24C▸ &eChuột trái để sửa'
+    - '&#FFD24C▸ &eChuột phải để đưa lên'
+    - '&#FFD24C▸ &eShift + chuột trái để đưa xuống'
+    - '&#FF7575▸ &cShift + chuột phải để xoá'
   add:
     lore:
-    - '&8[&#7CFC9AChuột trái để gõ dòng mới&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ dòng mới'
 confirm:
   true:
     lore:
-    - '&8[&#7CFC9AChuột trái để đồng ý&8]'
+    - '&#FFD24C▸ &eChuột trái để đồng ý'
   false:
     lore:
-    - '&8[&#FF8A8AChuột trái để quay lại&8]'
+    - '&#FF7575▸ &cChuột trái để quay lại'
 admin-milestones:
   toggle-on:
     lore:
@@ -276,7 +276,7 @@ admin-milestones:
     - '&#FFD166Thông tin:'
     - '&7• Đang online (tính mốc): &f%online%'
     - ''
-    - '&8[&#FF8A8AChuột trái để tắt&8]'
+    - '&#FF7575▸ &cChuột trái để tắt'
   toggle-off:
     lore:
     - '&#BFC7D5Tắt thì mã của mốc bị khoá'
@@ -284,7 +284,7 @@ admin-milestones:
     - '&#FFD166Thông tin:'
     - '&7• Đang online (tính mốc): &f%online%'
     - ''
-    - '&8[&#7CFC9AChuột trái để bật&8]'
+    - '&#FFD24C▸ &eChuột trái để bật'
   milestone:
     lore:
     - '&#FFD166Thông tin:'
@@ -293,10 +293,10 @@ admin-milestones:
     - '&7• Lần đầu hiện: &f%first%'
     - '&7• Hết hạn sau khi hiện: &f%expire%'
     - ''
-    - '&8[&#7CFC9AChuột trái để sửa&8]'
-    - '&8[&#7FDBFFChuột phải để đưa lên&8]'
-    - '&8[&#7FDBFFShift + chuột trái để đưa xuống&8]'
-    - '&8[&#FF8A8AShift + chuột phải để xoá&8]'
+    - '&#FFD24C▸ &eChuột trái để sửa'
+    - '&#FFD24C▸ &eChuột phải để đưa lên'
+    - '&#FFD24C▸ &eShift + chuột trái để đưa xuống'
+    - '&#FF7575▸ &cShift + chuột phải để xoá'
   add:
     lore:
     - '&#BFC7D5Mốc mới thêm vào cuối'
@@ -304,49 +304,49 @@ admin-milestones:
     - '&#FFD166Cách gõ:'
     - '&7• &f<số người> <mã>'
     - ''
-    - '&8[&#7CFC9AChuột trái để thêm&8]'
+    - '&#FFD24C▸ &eChuột trái để thêm'
   skip:
     lore:
     - '&#BFC7D5Mốc hiện tại xong ngay,'
     - '&#BFC7D5mã của nó bị khoá,'
     - '&#BFC7D5mốc kế tiếp chạy'
     - ''
-    - '&8[&#FF8A8AChuột trái để kết thúc&8]'
+    - '&#FF7575▸ &cChuột trái để kết thúc'
 admin-milestone-edit:
   players:
     lore:
     - '&#BFC7D5Đủ số này thì mã hiện'
     - ''
-    - '&8[&#7CFC9AChuột trái để +1, shift +10&8]'
-    - '&8[&#FF8A8AChuột phải để -1, shift -10&8]'
-    - '&8[&#7FDBFFPhím Q để gõ số&8]'
+    - '&#FFD24C▸ &eChuột trái để +1, shift +10'
+    - '&#FF7575▸ &cChuột phải để -1, shift -10'
+    - '&#FFD24C▸ &ePhím Q để gõ số'
   code:
     lore:
     - '&#BFC7D5Mã hiện ra khi đủ người'
     - ''
-    - '&8[&#7CFC9AChuột trái để gõ tên mã&8]'
+    - '&#FFD24C▸ &eChuột trái để gõ tên mã'
   expire:
     lore:
     - '&#BFC7D5Tính từ lần đầu mã hiện'
     - '&#BFC7D5(tắt = theo hạn của mã)'
     - ''
-    - '&8[&#7CFC9AChuột trái để +5 phút, shift +60&8]'
-    - '&8[&#FF8A8AChuột phải để -5 phút, shift -60&8]'
-    - '&8[&#7FDBFFPhím Q để gõ số phút&8]'
+    - '&#FFD24C▸ &eChuột trái để +5 phút, shift +60'
+    - '&#FF7575▸ &cChuột phải để -5 phút, shift -60'
+    - '&#FFD24C▸ &ePhím Q để gõ số phút'
   color:
     lore:
-    - '&8[&#7CFC9AChuột trái để đổi màu&8]'
+    - '&#FFD24C▸ &eChuột trái để đổi màu'
   revealed-color:
     lore:
-    - '&8[&#7CFC9AChuột trái để đổi màu&8]'
+    - '&#FFD24C▸ &eChuột trái để đổi màu'
   reopen:
     lore:
     - '&#BFC7D5Mốc chưa xong lại, mã lại'
     - '&#BFC7D5khoá tới khi đủ người'
     - ''
-    - '&8[&#7CFC9AChuột trái để chạy lại&8]'
+    - '&#FFD24C▸ &eChuột trái để chạy lại'
   delete:
     lore:
     - '&#BFC7D5Mã vẫn còn, thành mã thường'
     - ''
-    - '&8[&#FF8A8AChuột trái để xoá&8]'
+    - '&#FF7575▸ &cChuột trái để xoá'

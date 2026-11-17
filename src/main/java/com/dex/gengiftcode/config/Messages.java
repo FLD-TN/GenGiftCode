@@ -34,7 +34,7 @@ public final class Messages {
     public void send(CommandSender to, String key, Object... kv) {
         List<String> l = yml.list(key);
         // one line = a message: prefix; several lines = a block (help, list): no prefix
-        String prefix = l.size() == 1 ? (java.util.Set.of("&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) ", "&8(&#E09A00G&#E6AA1CE&#ECB938N&#F3C954P&#F9D870V&#FFE88CP&8) ").contains(yml.str("prefix", "")) ? "&8&l(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8&l)&8 " : yml.str("prefix", "")) : "";
+        String prefix = l.size() == 1 ? (java.util.Set.of("&8&l(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8&l)&8 ", "&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) ", "&8(&#E09A00G&#E6AA1CE&#ECB938N&#F3C954P&#F9D870V&#FFE88CP&8) ").contains(yml.str("prefix", "")) ? "&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8)&8 " : yml.str("prefix", "")) : "";
         for (String line : l) {
             if (line.isEmpty()) continue;
             String s = prefix + Text.fill(line, kv);

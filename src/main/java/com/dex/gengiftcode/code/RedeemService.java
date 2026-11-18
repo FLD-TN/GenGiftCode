@@ -28,7 +28,20 @@ public final class RedeemService {
         this.plugin = plugin;
     }
 
+    /** Play time in seconds from GenPlayTime (set when GenCore is there), -1 = it has none. */
+    public static volatile java.util.function.ToLongFunction<Player> playSeconds;
+
+    /** Minutes played: GenPlayTime's play time (no AFK, this season) when installed, else the vanilla statistic. */
     public static long playMinutes(Player p) {
+        java.util.function.ToLongFunction<Player> f = playSeconds;
+        if (f != null) {
+            try {
+                long s = f.applyAsLong(p);
+                if (s >= 0) return s / 60;
+            } catch (Throwable ignored) {
+                // vanilla below
+            }
+        }
         try {
             return p.getStatistic(Statistic.PLAY_ONE_MINUTE) / 1200L;
         } catch (Throwable t) {

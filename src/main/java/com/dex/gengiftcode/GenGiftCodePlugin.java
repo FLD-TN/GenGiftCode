@@ -101,6 +101,13 @@ public final class GenGiftCodePlugin extends JavaPlugin {
 
     /** GenCore present: the giftcode tab in the main menu (classes built for Java 21, only loaded here). */
     private void hookGenCore() {
+        if (Bukkit.getPluginManager().isPluginEnabled("GenCore")) {
+            try {
+                Class.forName("com.dex.gengiftcode.gencore.PlaytimeBridge").getMethod("install").invoke(null);
+            } catch (Throwable t) {
+                getLogger().log(Level.WARNING, "GenPlayTime play time could not be read (" + t + "), using the vanilla one");
+            }
+        }
         if (!cfg.bool("gencore-tab.enabled", true) || !Bukkit.getPluginManager().isPluginEnabled("GenCore")) return;
         try {
             Class<?> c = Class.forName("com.dex.gengiftcode.gencore.GenCoreBridge");

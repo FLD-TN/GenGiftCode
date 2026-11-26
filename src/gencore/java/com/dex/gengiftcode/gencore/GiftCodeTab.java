@@ -49,7 +49,9 @@ public final class GiftCodeTab implements MenuTab {
 
     @Override
     public int pages(Player viewer) {
-        int per = Math.max(1, layout().count('C'));
+        // no C in the layout (owner 26/11/2026: codes are listed by /giftcode list): one page
+        if (layout().count('C') <= 0) return 1;
+        int per = layout().count('C');
         int n = new PlayerView(plugin).entries(viewer).size();
         return Math.max(1, (n + per - 1) / per);
     }
@@ -58,7 +60,9 @@ public final class GiftCodeTab implements MenuTab {
     public void render(Player viewer, int page, Pane pane) {
         Layout l = layout();
         PlayerView view = new PlayerView(plugin);
-        put(pane, l, 'H', view.guideIcon(), null);
+        int guideSlot = plugin.gui().num("gencore-tab.guide-slot", -1);
+        if (guideSlot >= 0) pane.slot(guideSlot, view.guideIcon(), null);
+        else put(pane, l, 'H', view.guideIcon(), null);
         put(pane, l, 'M', view.milestoneIcon(), null);
         put(pane, l, 'I', view.infoIcon(viewer), null);
         put(pane, l, 'E', view.inputIcon(), c -> {

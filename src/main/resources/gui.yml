@@ -46,10 +46,6 @@ player:
       - '&#FFD166Lấy mã ở đâu:'
       - '&7• Discord và Fanpage server'
       - '&7• Mốc online trên bossbar'
-      - ''
-      - '&#FFD166Lưu ý:'
-      - '&7• Túi đầy thì quà rơi dưới chân'
-      - '&7• Có mã cần đủ thời gian chơi'
   milestone-none:
     material: CLOCK
     name: '&#C9A0FFMốc online'
@@ -156,7 +152,8 @@ player-menu:
     material: ARROW
     name: '&#7FDBFFTrang sau &8[&f%page%&7/&f%pages%&8]'
 
-# Tab Giftcode trong menu tổng GenPvP: vùng nội dung 7 chữ x 5 dòng, cùng chữ như player-menu
+# Tab Giftcode trong menu tổng GenPvP: vùng nội dung 7 chữ x 5 dòng, cùng chữ như player-menu. Mặc định chỉ có nút
+# Nhập mã (E, ô 33) và Hướng dẫn (guide-slot 50); danh sách mã xem bằng /giftcode list (thêm C / M / I nếu muốn hiện)
 gencore-tab:
   title: 'Giftcode'
   icon:
@@ -168,11 +165,13 @@ gencore-tab:
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   layout:
-    - '.H.M.I.'
     - '.......'
-    - 'CCCCCCC'
-    - 'CCCCCCC'
-    - '...E...'
+    - '.......'
+    - '.......'
+    - '....E..'
+    - '.......'
+  # Nút Hướng dẫn ở hàng dưới của menu tổng (45-53), -1 = theo chữ H trong layout
+  guide-slot: 50
 
 # ================================================================ quản lý (/gca)
 # C các mã, N tạo mã, B tạo hàng loạt, F lọc, M mốc online, R đọc lại file, X đóng, < > trang

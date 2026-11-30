@@ -49,6 +49,11 @@ public final class RedeemService {
         }
     }
 
+    static boolean loopback(Player p) {
+        InetSocketAddress a = p.getAddress();
+        return a == null || a.getAddress() == null || a.getAddress().isLoopbackAddress();
+    }
+
     public static String ip(Player p) {
         InetSocketAddress a = p.getAddress();
         return a == null || a.getAddress() == null ? "" : a.getAddress().getHostAddress();
@@ -60,7 +65,8 @@ public final class RedeemService {
         return new RedeemRules.Context(System.currentTimeMillis(), plugin.milestones().expiry(c),
                 plugin.milestones().gate(name), !c.hasPermission() || p.hasPermission(c.permission),
                 playMinutes(p), plugin.ledger().total(name), plugin.ledger().of(name, p.getUniqueId()),
-                plugin.ledger().ofIp(name, ip(p)));
+                // a proxy without IP forwarding (every player 127.0.0.1) never blocks the whole server
+                loopback(p) ? 0 : plugin.ledger().ofIp(name, ip(p)));
     }
 
     /** {@code /giftcode <input>}: exact name only. */

@@ -5,7 +5,7 @@
 #   enabled: true
 #   max-uses: 100            # tổng lượt, -1 = không giới hạn
 #   player-max-uses: 1       # lượt mỗi người, -1 = không giới hạn
-#   ip-max-uses: 1           # lượt mỗi IP, 0 = tắt
+#   ip-max-uses: 1           # lượt mỗi IP, 0 = tắt (không ghi = 1)
 #   required-playtime: 60    # phút chơi cần có, 0 = tắt
 #   permission: ''           # trống = ai cũng nhập được
 #   start: ''                # 'yyyy-MM-dd HH:mm', trống = mở ngay

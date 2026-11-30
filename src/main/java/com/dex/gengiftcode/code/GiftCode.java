@@ -18,7 +18,7 @@ public final class GiftCode {
     /** Uses per player, -1 = no limit. */
     public int playerMaxUses = 1;
     /** Uses per IP, 0 (or less) = off. */
-    public int ipMaxUses = 0;
+    public int ipMaxUses = 1;
     /** Minutes of play (vanilla statistic), 0 = off. */
     public int requiredPlaytime = 0;
     public String permission = "";

@@ -59,7 +59,8 @@ public final class CodeStore {
             c.enabled = s.getBoolean("enabled", true);
             c.maxUses = s.getInt("max-uses", -1);
             c.playerMaxUses = s.getInt("player-max-uses", 1);
-            c.ipMaxUses = s.getInt("ip-max-uses", s.getInt("player-max-uses-perip", 0));
+            // owner 01/12/2026: a code without the line is limited to 1 per IP (cracked server: alts); 0 written = off
+            c.ipMaxUses = s.getInt("ip-max-uses", s.getInt("player-max-uses-perip", 1));
             c.requiredPlaytime = Math.max(0, s.getInt("required-playtime", 0));
             c.permission = s.getString("permission", "");
             c.start = date(name, "start", s.getString("start", ""));

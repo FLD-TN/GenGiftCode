@@ -153,7 +153,7 @@ player-menu:
     name: '&#7FDBFFTrang sau &8[&f%page%&7/&f%pages%&8]'
 
 # Tab Giftcode trong menu tổng GenPvP: vùng nội dung 7 chữ x 5 dòng, cùng chữ như player-menu. Mặc định chỉ có nút
-# Nhập mã (E, ô 33) và Hướng dẫn (guide-slot 50); danh sách mã xem bằng /giftcode list (thêm C / M / I nếu muốn hiện)
+# Nhập mã (E, ô 23) và Hướng dẫn (guide-slot 50); danh sách mã xem bằng /giftcode list (thêm C / M / I nếu muốn hiện)
 gencore-tab:
   title: 'Giftcode'
   icon:
@@ -167,8 +167,8 @@ gencore-tab:
   layout:
     - '.......'
     - '.......'
+    - '...E...'
     - '.......'
-    - '....E..'
     - '.......'
   # Nút Hướng dẫn ở hàng dưới của menu tổng (45-53), -1 = theo chữ H trong layout
   guide-slot: 50

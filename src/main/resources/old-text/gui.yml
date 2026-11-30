@@ -372,3 +372,9 @@ gencore-tab.layout:
   - 'CCCCCCC'
   - 'CCCCCCC'
   - '...E...'
+gencore-tab.layout~2:
+  - '.......'
+  - '.......'
+  - '.......'
+  - '....E..'
+  - '.......'

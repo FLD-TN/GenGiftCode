@@ -57,7 +57,7 @@ redeem:
   expired: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bđã hết hạn'
   milestone-locked: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bthuộc mốc online, chưa mở &8(&7cần &e%target% &7người online&8)'
   no-permission: '&#FF6B6B✘ Bạn không có quyền nhập mã &f%code%'
-  playtime: '&#FF6B6B✘ Bạn cần chơi đủ &e%need% &#FF6B6Bđể nhập mã này &8(&7hiện tại: &e%have%&8)'
+  playtime: '&#FF6B6B✘ Bạn cần chơi đủ &e%need% &#FF6B6Bđể nhập mã này &8(&7hiện tại: &e%have%&8) &8(&e/playtime&8)'
   exhausted: '&#FF6B6B✘ Mã &f%code% &#FF6B6Bđã hết lượt nhập'
   already: '&#FF6B6B✘ Bạn đã nhập mã &f%code% &#FF6B6Brồi'
   player-limit: '&#FF6B6B✘ Bạn đã dùng hết &e%max% &#FF6B6Blượt của mã &f%code%'
